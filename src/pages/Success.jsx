@@ -2,10 +2,12 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Check, ChevronDown, ChevronUp, MapPin, Calendar } from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import { useToast } from '../context/ToastContext'
 
 export default function Success() {
   const navigate = useNavigate()
   const { clearCart } = useCart()
+  const { showToast } = useToast()
   const [orderData, setOrderData] = useState(null)
   const [showDetails, setShowDetails] = useState(false)
 
@@ -20,6 +22,7 @@ export default function Success() {
     clearCart()
     localStorage.removeItem('lastOrder')
     localStorage.removeItem('address')
+    showToast('Cart cleared. Happy shopping!')
     navigate('/')
   }
 

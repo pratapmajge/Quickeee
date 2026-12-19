@@ -2,11 +2,13 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Lock, CreditCard, Smartphone, Building2, Package } from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import { useToast } from '../context/ToastContext'
 import { products } from '../data/products'
 
 export default function Checkout() {
   const navigate = useNavigate()
   const { cart, appliedCoupon, clearCart } = useCart()
+  const { showToast } = useToast()
   const [showAddressForm, setShowAddressForm] = useState(false)
   const [selectedPayment, setSelectedPayment] = useState('')
   const [isProcessing, setIsProcessing] = useState(false)
@@ -206,6 +208,7 @@ export default function Checkout() {
     localStorage.setItem('lastOrder', JSON.stringify(orderData))
 
     setIsProcessing(true)
+    showToast('Payment successful!')
     setTimeout(() => {
       navigate('/success')
     }, 2000)

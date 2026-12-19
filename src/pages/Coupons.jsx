@@ -2,12 +2,14 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { useState } from 'react'
 import { useCart } from '../context/CartContext'
+import { useToast } from '../context/ToastContext'
 import { coupons } from '../data/coupons'
 import { products } from '../data/products'
 
 export default function Coupons() {
   const navigate = useNavigate()
   const { cart, appliedCoupon, applyCoupon, removeCoupon } = useCart()
+  const { showToast } = useToast()
   const [manualCode, setManualCode] = useState('')
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
@@ -48,6 +50,7 @@ export default function Coupons() {
 
     applyCoupon(coupon, orderSubtotal)
     setSuccess(`Coupon ${coupon.code} applied successfully`)
+    showToast(`Coupon ${coupon.code} applied successfully`)
     setTimeout(() => {
       navigate('/bag')
     }, 1000)
@@ -88,6 +91,7 @@ export default function Coupons() {
 
     applyCoupon(coupon, orderSubtotal)
     setSuccess(`Coupon ${coupon.code} applied successfully`)
+    showToast(`Coupon ${coupon.code} applied successfully`)
     setManualCode('')
     setTimeout(() => {
       navigate('/bag')
@@ -97,6 +101,7 @@ export default function Coupons() {
   const handleRemoveCoupon = () => {
     removeCoupon()
     setSuccess('Coupon removed')
+    showToast('Coupon removed')
   }
 
   const calculateDiscount = (coupon) => {

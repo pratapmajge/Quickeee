@@ -43,7 +43,7 @@ export default function Footer() {
           color: 'var(--color-text)',
           opacity: 0.5
         }}>
-          © 2024 Objects & Co.
+          © 2026 Objects & Co.
         </div>
       </div>
     </footer>

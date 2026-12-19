@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import { Minus, Plus, X, ShoppingBag } from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import { useToast } from '../context/ToastContext'
 import { products } from '../data/products'
 
 export default function Bag() {
   const { cart, updateQuantity, removeFromCart, updateVariant, appliedCoupon, removeCoupon } = useCart()
+  const { showToast } = useToast()
 
   const getProductDetails = (itemId) => {
     return products.find(p => p.id === itemId)
@@ -194,7 +196,10 @@ export default function Bag() {
                         </h3>
                       </div>
                       <button
-                        onClick={() => removeFromCart(item.id, item.variant)}
+                        onClick={() => {
+                          removeFromCart(item.id, item.variant)
+                          showToast(`${product.name} removed from bag`)
+                        }}
                         style={{
                           padding: '4px',
                           opacity: 0.5,
@@ -223,7 +228,10 @@ export default function Bag() {
                         {product.variants.map(variant => (
                           <button
                             key={variant}
-                            onClick={() => updateVariant(item.id, item.variant, variant)}
+                            onClick={() => {
+                              updateVariant(item.id, item.variant, variant)
+                              showToast(`Variant changed to ${variant}`)
+                            }}
                             style={{
                               padding: '6px 10px',
                               border: item.variant === variant
@@ -288,7 +296,10 @@ export default function Bag() {
                       padding: '4px'
                     }}>
                       <button
-                        onClick={() => updateQuantity(item.id, item.variant, item.quantity - 1)}
+                        onClick={() => {
+                          updateQuantity(item.id, item.variant, item.quantity - 1)
+                          showToast('Quantity decreased')
+                        }}
                         disabled={item.quantity <= 1}
                         style={{
                           padding: '4px 8px',
@@ -306,7 +317,10 @@ export default function Bag() {
                         {item.quantity}
                       </span>
                       <button
-                        onClick={() => updateQuantity(item.id, item.variant, item.quantity + 1)}
+                        onClick={() => {
+                          updateQuantity(item.id, item.variant, item.quantity + 1)
+                          showToast('Quantity increased')
+                        }}
                         style={{
                           padding: '4px 8px'
                         }}

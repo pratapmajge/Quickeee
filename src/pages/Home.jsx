@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useCart } from '../context/CartContext'
+import { useToast } from '../context/ToastContext'
 import { products, categories } from '../data/products'
 
 export default function Home() {
@@ -8,6 +9,7 @@ export default function Home() {
   const [sortBy, setSortBy] = useState('default')
   const [selectedVariants, setSelectedVariants] = useState({})
   const { addToCart } = useCart()
+  const { showToast } = useToast()
 
   useEffect(() => {
     setTimeout(() => setLoading(false), 500)
@@ -39,6 +41,7 @@ export default function Home() {
     const selectedVariant = selectedVariants[product.id]
     if (!selectedVariant) return
     addToCart(product, selectedVariant)
+    showToast(`${product.name} added to bag`)
   }
 
   const getDiscount = (product) => {

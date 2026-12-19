@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
-import { ShoppingBag } from 'lucide-react'
+import { ShoppingBag, Menu, X } from 'lucide-react'
 import { useCart } from '../context/CartContext'
+import { useState } from 'react'
 
 export default function Header() {
   const { getCartCount } = useCart()
   const cartCount = getCartCount()
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
     <header style={{
@@ -21,7 +23,7 @@ export default function Header() {
     }}>
       <Link to="/" style={{
         fontFamily: 'var(--font-serif)',
-        fontSize: '24px',
+        fontSize: '20px',
         fontWeight: '600',
         letterSpacing: '1px',
         color: 'var(--color-text)'
@@ -29,7 +31,7 @@ export default function Header() {
         OBJECTS & CO.
       </Link>
 
-      <nav style={{
+      <nav className={mobileMenuOpen ? 'mobile-open' : ''} style={{
         display: 'flex',
         gap: 'var(--spacing-lg)',
         alignItems: 'center'
@@ -63,7 +65,7 @@ export default function Header() {
           transition: 'opacity 0.2s'
         }}>
           <ShoppingBag size={18} />
-          Bag
+          <span style={{ display: 'none' }}>Bag</span>
           {cartCount > 0 && (
             <span style={{
               backgroundColor: 'var(--color-accent)',
@@ -79,6 +81,46 @@ export default function Header() {
           )}
         </Link>
       </nav>
+
+      <button
+        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        style={{
+          display: 'none',
+          padding: '8px'
+        }}
+      >
+        {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+      </button><style>{`
+        @media (max-width: 768px) {
+          nav {
+            display: none !important;
+          }
+          button[style*="display: none"] {
+            display: block !important;
+          }
+          nav.mobile-open {
+            display: flex !important;
+            position: absolute;
+            top: var(--header-height);
+            left: 0;
+            right: 0;
+            flex-direction: column;
+            padding: var(--spacing-md);
+            background: var(--color-bg);
+            border-bottom: 1px solid var(--color-border);
+            gap: var(--spacing-md) !important;
+          }
+          nav.mobile-open a {
+            padding: var(--spacing-sm);
+            border-bottom: 1px solid var(--color-border);
+          }
+        }
+        @media (min-width: 769px) {
+          span[style*="display: none"] {
+            display: inline !important;
+          }
+        }
+      `}</style>
     </header>
   )
 }
